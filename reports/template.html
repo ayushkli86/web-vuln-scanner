@@ -599,8 +599,12 @@
     {% if total == 0 %}
     <div class="empty-state">
       <div class="icon">🎉</div>
-      <strong>No vulnerabilities detected!</strong><br>
-      The target passed all checks in this scan. Continue monitoring regularly.
+      <strong>No findings were recorded in this scan.</strong><br>
+      {% if crawled_urls %}
+      The scanner crawled {{ crawled_urls|length }} endpoint(s) and recorded no findings. This does not prove that the target is free of vulnerabilities.
+      {% else %}
+      No endpoints were crawled, so this report contains no assessment results.
+      {% endif %}
     </div>
     {% endif %}
 
