@@ -1,6 +1,7 @@
 """Keep the report's zero-finding copy within what the scan actually records."""
 
 from pathlib import Path
+from typing import Optional
 
 from jinja2 import Template
 
@@ -8,7 +9,7 @@ from jinja2 import Template
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def render_report(*, total: int, crawled_urls: list[str], high: list[dict] | None = None) -> str:
+def render_report(*, total: int, crawled_urls: list[str], high: Optional[list[dict]] = None) -> str:
     template = Template((ROOT / "reports" / "template.html").read_text(encoding="utf-8"))
     return template.render(
         target="demo.invalid",
