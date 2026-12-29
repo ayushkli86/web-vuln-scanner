@@ -357,8 +357,7 @@
       overflow-wrap: anywhere;
     }
 
-    .finding-rec::before {
-      content: '✦ Fix: ';
+    .finding-rec-label {
       font-weight: 700;
       color: #22c55e;
     }
@@ -528,7 +527,7 @@
         <div class="finding-payload">Payload: {{ f.payload }}</div>
         {% endif %}
         {% if f.recommendation %}
-        <div class="finding-rec">{{ f.recommendation }}</div>
+        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> {{ f.recommendation }}</div>
         {% endif %}
       </div>
       {% endfor %}
@@ -556,7 +555,7 @@
         </div>
         <div class="finding-reason">{{ f.reason }}</div>
         {% if f.recommendation %}
-        <div class="finding-rec">{{ f.recommendation }}</div>
+        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> {{ f.recommendation }}</div>
         {% endif %}
       </div>
       {% endfor %}
@@ -583,7 +582,7 @@
         </div>
         <div class="finding-reason">{{ f.reason }}</div>
         {% if f.recommendation %}
-        <div class="finding-rec">{{ f.recommendation }}</div>
+        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> {{ f.recommendation }}</div>
         {% endif %}
       </div>
       {% endfor %}
