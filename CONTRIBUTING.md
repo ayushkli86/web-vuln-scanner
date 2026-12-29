@@ -2,6 +2,8 @@
 
 You can help by improving the report dashboard, writing documentation, translating guides or testing how reports display. You can do all of this offline with fictional data.
 
+New to GitHub? [Walk through your first documentation pull request](docs/first-contribution.md) in the web editor.
+
 ## Choose a task
 
 - Browse [good first issues](https://github.com/moviii/web-vuln-scanner/labels/good%20first%20issue) for a small, well-defined change or [help wanted](https://github.com/moviii/web-vuln-scanner/labels/help%20wanted) for the full list of tasks seeking contributors.
