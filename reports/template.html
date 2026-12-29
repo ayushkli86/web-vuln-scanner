@@ -439,6 +439,21 @@
       .finding-top { gap: 0.5rem; }
       .risk-badge { font-size: 0.64rem; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .header-badge .dot {
+        animation: none;
+      }
+
+      .stat-card, .finding-card, .url-item {
+        transition: none;
+      }
+
+      .stat-card:hover, .finding-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
   </style>
 </head>
 <body>
