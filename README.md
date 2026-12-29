@@ -104,6 +104,10 @@ This tool is intended for **educational purposes** and **authorized penetration 
 
 ---
 
+## Contributing
+
+New contributors can help with the report dashboard, accessibility, translations and documentation using fictional data. Read the [contributor guide](CONTRIBUTING.md) or browse [good first issues](https://github.com/moviii/web-vuln-scanner/labels/good%20first%20issue).
+
 ## License
 
-MIT License
+[MIT License](LICENSE)
