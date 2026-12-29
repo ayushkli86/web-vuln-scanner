@@ -598,9 +598,13 @@
     <!-- ===== NO FINDINGS ===== -->
     {% if total == 0 %}
     <div class="empty-state">
-      <div class="icon">🎉</div>
-      <strong>No vulnerabilities detected!</strong><br>
-      The target passed all checks in this scan. Continue monitoring regularly.
+      <div class="icon">🔎</div>
+      {% if crawled_urls %}
+      <strong>No findings were recorded.</strong><br>
+      The report includes {{ crawled_urls|length }} discovered endpoint{% if crawled_urls|length != 1 %}s{% endif %}.
+      {% else %}
+      <strong>No findings were recorded in this report.</strong>
+      {% endif %}
     </div>
     {% endif %}
 
