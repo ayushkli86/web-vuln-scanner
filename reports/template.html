@@ -33,6 +33,13 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Grid and flex items must be allowed to shrink below their content width. */
+    body, .header-inner, .main, .section, .finding-card, .finding-top,
+    .finding-type, .section-title, .meta-value, .header-target, .url-grid,
+    .url-item {
+      min-width: 0;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-dark);
@@ -104,7 +111,7 @@
     }
 
     .header-title {
-      font-size: 2.2rem;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
       font-weight: 700;
       background: linear-gradient(135deg, #e2e8f0, #93c5fd, #818cf8);
       -webkit-background-clip: text;
@@ -117,6 +124,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 1rem;
       color: #64748b;
+      overflow-wrap: anywhere;
     }
 
     .header-target span {
@@ -154,13 +162,13 @@
     .main {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 2rem;
+      padding: clamp(1rem, 3vw, 2rem);
     }
 
     /* ========= SUMMARY STATS ========= */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
       gap: 1rem;
       margin-bottom: 2rem;
     }
@@ -281,6 +289,7 @@
       font-size: 0.95rem;
       color: var(--text-primary);
       flex: 1;
+      overflow-wrap: anywhere;
     }
 
     .risk-badge {
@@ -305,7 +314,8 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       color: #64748b;
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       margin-bottom: 0.5rem;
     }
 
@@ -322,6 +332,7 @@
       font-size: 0.85rem;
       color: var(--text-secondary);
       margin-bottom: 0.6rem;
+      overflow-wrap: anywhere;
     }
 
     .finding-payload {
@@ -343,6 +354,7 @@
       border: 1px solid rgba(34,197,94,0.15);
       border-radius: 6px;
       padding: 0.5rem 0.75rem;
+      overflow-wrap: anywhere;
     }
 
     .finding-rec::before {
@@ -354,7 +366,7 @@
     /* ========= URL LIST ========= */
     .url-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
       gap: 0.5rem;
     }
 
@@ -366,9 +378,9 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
       color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       transition: background 0.15s;
     }
 
@@ -405,8 +417,28 @@
     /* ========= RESPONSIVENESS ========= */
     @media (max-width: 640px) {
       .header-title { font-size: 1.5rem; }
+      .site-header { padding: 1.5rem 1rem; }
+      .header-meta { gap: 0.8rem 1.25rem; }
+      .meta-item { flex: 1 1 8rem; }
       .main { padding: 1rem; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+      .stat-card { padding: 1rem 0.85rem; }
+      .stat-number { font-size: clamp(1.6rem, 8vw, 2.1rem); }
+      .stat-label { font-size: 0.68rem; }
+      .finding-card { padding: 1rem; }
+      .url-grid { grid-template-columns: minmax(0, 1fr); }
+      .section-header { gap: 0.5rem; }
+      .section-title { overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 360px) {
+      .header-badge { font-size: 0.65rem; }
+      .header-title { font-size: 1.35rem; }
+      .header-target { font-size: 0.82rem; }
+      .stats-grid { gap: 0.5rem; }
+      .stat-card { padding: 0.85rem 0.7rem; }
+      .finding-top { gap: 0.5rem; }
+      .risk-badge { font-size: 0.64rem; }
     }
   </style>
 </head>
