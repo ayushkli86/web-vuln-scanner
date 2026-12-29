@@ -519,10 +519,12 @@
           <span class="finding-type">{{ f.type }}</span>
           <span class="risk-badge High">● High</span>
         </div>
+        {% if f.url or (f.host and f.port) %}
         <div class="finding-url">
           {% if f.url %}<a href="{{ f.url }}" target="_blank">{{ f.url }}</a>{% endif %}
-          {% if f.host and f.port %} {{ f.host }}:{{ f.port }} ({{ f.service }}){% endif %}
+          {% if f.host and f.port %}{% if f.url %} — {% endif %}{{ f.host }}:{{ f.port }}{% if f.service %} ({{ f.service }}){% endif %}{% endif %}
         </div>
+        {% endif %}
         <div class="finding-reason">{{ f.reason }}</div>
         {% if f.payload %}
         <div class="finding-payload">Payload: {{ f.payload }}</div>
@@ -549,11 +551,13 @@
           <span class="finding-type">{{ f.type }}</span>
           <span class="risk-badge Medium">● Medium</span>
         </div>
+        {% if f.url or (f.host and f.port) or f.header %}
         <div class="finding-url">
           {% if f.url %}<a href="{{ f.url }}" target="_blank">{{ f.url }}</a>{% endif %}
-          {% if f.host and f.port %} {{ f.host }}:{{ f.port }} ({{ f.service }}){% endif %}
-          {% if f.header %} — Header: <strong>{{ f.header }}</strong>{% endif %}
+          {% if f.host and f.port %}{% if f.url %} — {% endif %}{{ f.host }}:{{ f.port }}{% if f.service %} ({{ f.service }}){% endif %}{% endif %}
+          {% if f.header %}{% if f.url or (f.host and f.port) %} — {% endif %}Header: <strong>{{ f.header }}</strong>{% endif %}
         </div>
+        {% endif %}
         <div class="finding-reason">{{ f.reason }}</div>
         {% if f.recommendation %}
         <div class="finding-rec">{{ f.recommendation }}</div>
@@ -577,10 +581,12 @@
           <span class="finding-type">{{ f.type }}</span>
           <span class="risk-badge Low">● Low</span>
         </div>
+        {% if f.url or f.header %}
         <div class="finding-url">
           {% if f.url %}<a href="{{ f.url }}" target="_blank">{{ f.url }}</a>{% endif %}
-          {% if f.header %} — Header: <strong>{{ f.header }}</strong>{% if f.current_value %} = <code>{{ f.current_value }}</code>{% endif %}{% endif %}
+          {% if f.header %}{% if f.url %} — {% endif %}Header: <strong>{{ f.header }}</strong>{% if f.current_value %} = <code>{{ f.current_value }}</code>{% endif %}{% endif %}
         </div>
+        {% endif %}
         <div class="finding-reason">{{ f.reason }}</div>
         {% if f.recommendation %}
         <div class="finding-rec">{{ f.recommendation }}</div>
