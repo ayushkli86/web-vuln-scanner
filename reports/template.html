@@ -414,6 +414,15 @@
     footer strong { color: var(--text-secondary); }
 
     /* ========= RESPONSIVENESS ========= */
+    @media (prefers-reduced-motion: reduce) {
+      .header-badge .dot { animation: none; }
+      .stat-card, .finding-card { transition: none; }
+      .stat-card:hover, .finding-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
     @media (max-width: 640px) {
       .header-title { font-size: 1.5rem; }
       .site-header { padding: 1.5rem 1rem; }
