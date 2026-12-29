@@ -19,7 +19,7 @@ New to GitHub? [Walk through your first documentation pull request](docs/first-c
 
 ## Check your work
 
-For instructions on previewing the HTML report, see the [report dashboard preview guide](docs/report-dashboard-preview.md).
+For instructions on previewing the HTML report, see the [report dashboard preview guide](docs/report-dashboard-preview.md). The offline HTML template regression tests can be run with `python -m pytest -q tests/test_report_formatting.py`.
 
 | Change        | What to include in the pull request                                                                                                        |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
