@@ -188,6 +188,16 @@
       box-shadow: 0 8px 30px rgba(0,0,0,0.3);
     }
 
+    .stat-card {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a.stat-card:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
     .stat-card.total  { border-left: 3px solid #3b82f6; }
     .stat-card.high   { border-left: 3px solid var(--red); }
     .stat-card.medium { border-left: 3px solid var(--orange); }
@@ -486,27 +496,27 @@
         <div class="stat-number">{{ total }}</div>
         <div class="stat-label">Total Issues</div>
       </div>
-      <div class="stat-card high">
+      {% if high %}<a class="stat-card high" href="#high-risk">{% else %}<div class="stat-card high">{% endif %}
         <div class="stat-number">{{ high|length }}</div>
         <div class="stat-label">High Risk</div>
-      </div>
-      <div class="stat-card medium">
+      {% if high %}</a>{% else %}</div>{% endif %}
+      {% if medium %}<a class="stat-card medium" href="#medium-risk">{% else %}<div class="stat-card medium">{% endif %}
         <div class="stat-number">{{ medium|length }}</div>
         <div class="stat-label">Medium Risk</div>
-      </div>
-      <div class="stat-card low">
+      {% if medium %}</a>{% else %}</div>{% endif %}
+      {% if low %}<a class="stat-card low" href="#low-risk">{% else %}<div class="stat-card low">{% endif %}
         <div class="stat-number">{{ low|length }}</div>
         <div class="stat-label">Low Risk</div>
-      </div>
-      <div class="stat-card urls">
+      {% if low %}</a>{% else %}</div>{% endif %}
+      {% if crawled_urls %}<a class="stat-card urls" href="#discovered-endpoints">{% else %}<div class="stat-card urls">{% endif %}
         <div class="stat-number">{{ crawled_urls|length }}</div>
         <div class="stat-label">URLs Crawled</div>
-      </div>
+      {% if crawled_urls %}</a>{% else %}</div>{% endif %}
     </div>
 
     <!-- ===== HIGH RISK ===== -->
     {% if high %}
-    <div class="section">
+    <div class="section" id="high-risk">
       <div class="section-header">
         <div class="section-icon" style="background:rgba(239,68,68,0.15);">🚨</div>
         <h2 class="section-title">High Risk Vulnerabilities</h2>
@@ -538,7 +548,7 @@
 
     <!-- ===== MEDIUM RISK ===== -->
     {% if medium %}
-    <div class="section">
+    <div class="section" id="medium-risk">
       <div class="section-header">
         <div class="section-icon" style="background:rgba(249,115,22,0.15);">⚠️</div>
         <h2 class="section-title">Medium Risk Vulnerabilities</h2>
@@ -568,7 +578,7 @@
 
     <!-- ===== LOW RISK ===== -->
     {% if low %}
-    <div class="section">
+    <div class="section" id="low-risk">
       <div class="section-header">
         <div class="section-icon" style="background:rgba(234,179,8,0.12);">💡</div>
         <h2 class="section-title">Low Risk / Informational</h2>
@@ -605,7 +615,7 @@
     {% endif %}
 
     <!-- ===== CRAWLED URLS ===== -->
-    <div class="section">
+    <div class="section" id="discovered-endpoints">
       <div class="section-header">
         <div class="section-icon" style="background:rgba(20,184,166,0.15);">🌐</div>
         <h2 class="section-title">Discovered Endpoints</h2>
