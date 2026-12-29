@@ -31,6 +31,9 @@ For instructions on previewing the HTML report, see the [report dashboard previe
 
 ## Protect private information
 
+Before sharing a report excerpt or screenshot, follow the [report-sharing privacy checklist](docs/sharing-report-examples.md).
+
+
 Use invented examples such as `demo.invalid`. Keep real reports, target details, credentials, cookies and personal information out of commits, screenshots and public discussions. Only test systems you own or have explicit permission to test. If you find a sensitive security issue, contact the maintainer privately before disclosing details.
 
 ## Community and licensing
