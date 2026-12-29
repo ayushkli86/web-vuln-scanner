@@ -36,3 +36,26 @@ Use invented examples such as `demo.invalid`. Keep real reports, target details,
 ## Community and licensing
 
 Give specific, respectful feedback. Explain the user impact of a requested change and help new contributors understand the next step. Submit only work you have the right to share under the project's [MIT license](LICENSE).
+
+## Troubleshoot GitHub Actions checks
+
+The repository's **Python package** workflow runs the `build` job. Open the pull request's **Checks** tab, select **Python package / build**, and expand the step marked with a red failure icon to read the relevant error. The matrix runs the checks on the configured Python versions, so compare the failing matrix entry as well as the step name.
+
+Common red or pending states mean different things:
+
+- **Awaiting approval:** GitHub is waiting for a maintainer to approve a workflow run, often for a first-time contributor. This is not a test failure. Wait for the repository maintainers; do not try to bypass the approval gate.
+- **Setup failure:** The job failed while checking out code, selecting Python or installing dependencies. Read the first failing setup step and check whether the workflow or dependency configuration changed. A test has not necessarily run yet.
+- **Lint or test failure:** The workflow reached `Lint with flake8` or `Test with pytest` and reported a code or assertion failure. Reproduce the relevant command locally, fix the underlying issue and push an update. Do not disable or weaken the check to make it green.
+
+A useful sanitized report looks like this:
+
+```text
+Workflow: Python package
+Job: build (Python 3.11)
+Step: Test with pytest
+Result: 1 failed, 24 passed
+Failure: test_report_empty_state.py::test_empty_crawl
+Summary: expected the empty-crawl message; received the populated-endpoints message.
+```
+
+Remove private paths, usernames, tokens, target URLs and customer data before sharing logs. Include the workflow, job, step and concise failure reason rather than pasting an entire runner log.
