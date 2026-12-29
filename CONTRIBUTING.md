@@ -17,13 +17,15 @@ You can help by improving the report dashboard, writing documentation, translati
 
 ## Check your work
 
-| Change | What to include in the pull request |
-| --- | --- |
-| Documentation | Preview the Markdown, follow the links and check headings and paths. |
+For instructions on previewing the HTML report, see the [report dashboard preview guide](docs/report-dashboard-preview.md).
+
+| Change        | What to include in the pull request                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Documentation | Preview the Markdown, follow the links and check headings and paths.                                                                       |
 | Report design | Use fictional data. Include before and after screenshots at a narrow phone width and a desktop width. Check long text and the empty state. |
-| Accessibility | Describe keyboard navigation, visible focus, zoom and how information reads without color. |
-| Report tests | Describe the cases covered, the local test command you ran and the result. Keep tests offline and deterministic. |
-| Translation | Link the source version, retain file paths and placeholders and mention any terminology that needs a second reader. |
+| Accessibility | Describe keyboard navigation, visible focus, zoom and how information reads without color.                                                 |
+| Report tests  | Describe the cases covered, the local test command you ran and the result. Keep tests offline and deterministic.                           |
+| Translation   | Link the source version, retain file paths and placeholders and mention any terminology that needs a second reader.                        |
 
 ## Protect private information
 
