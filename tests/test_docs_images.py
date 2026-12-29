@@ -102,3 +102,64 @@ def test_remote_images_do_not_trigger_network_access_and_fences_are_ignored():
         "<img src=\"missing-html-image.png\">\n"
     )
     assert missing_local_images(markdown, Path("docs/guide.md")) == []
+
+
+def png_dimensions(path: Path) -> tuple[int, int]:
+    """Read dimensions from a PNG IHDR without decoding the image pixels."""
+    header = path.read_bytes()[:24]
+    if (
+        len(header) != 24
+        or header[:8] != b"\x89PNG\r\n\x1a\n"
+        or header[12:16] != b"IHDR"
+    ):
+        raise ValueError(f"{path}: not a valid PNG IHDR")
+    return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+
+
+def screenshot_width_errors(root: Path, expected_widths: dict[str, int]) -> list[str]:
+    """Check committed screenshot dimensions only, not live browser layout."""
+    errors = []
+    for name, expected in expected_widths.items():
+        path = root / "docs" / "screenshots" / name
+        actual, _ = png_dimensions(path)
+        if actual != expected:
+            errors.append(f"{path}: expected width {expected}px, got {actual}px")
+    return errors
+
+
+def write_png_header(path: Path, width: int, height: int = 1) -> None:
+    """Write a minimal synthetic PNG header for an offline dimension test."""
+    path.write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + (13).to_bytes(4, "big")
+        + b"IHDR"
+        + width.to_bytes(4, "big")
+        + height.to_bytes(4, "big")
+    )
+
+
+def test_report_after_screenshots_match_advertised_widths():
+    errors = screenshot_width_errors(
+        ROOT,
+        {
+            "report-after-mobile-320.png": 320,
+            "report-after-desktop-1280.png": 1280,
+        },
+    )
+    assert errors == [], "\n".join(errors)
+
+
+def test_screenshot_width_mismatch_reports_file_expected_and_actual(tmp_path):
+    path = tmp_path / "docs" / "screenshots" / "report-after-mobile-320.png"
+    path.parent.mkdir(parents=True)
+    write_png_header(path, width=321)
+
+    errors = screenshot_width_errors(
+        tmp_path,
+        {"report-after-mobile-320.png": 320},
+    )
+
+    assert len(errors) == 1
+    assert "report-after-mobile-320.png" in errors[0]
+    assert "expected width 320px" in errors[0]
+    assert "got 321px" in errors[0]
