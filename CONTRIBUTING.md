@@ -38,3 +38,24 @@ Use invented examples such as `demo.invalid`. Keep real reports, target details,
 ## Community and licensing
 
 Give specific, respectful feedback. Explain the user impact of a requested change and help new contributors understand the next step. Submit only work you have the right to share under the project's [MIT license](LICENSE).
+
+## Troubleshooting GitHub Actions
+
+The `Python package` workflow runs three jobs: `build (3.9)`, `build (3.10)` and `build (3.11)`. Open the **Checks** tab on your pull request, choose the job with the red or waiting status, and expand the named step to see its output. The workflow steps are `Set up Python`, `Install dependencies`, `Lint with flake8` and `Test with pytest`.
+
+- **Awaiting approval:** GitHub has held the run before the job starts, often because the repository requires a maintainer to approve a workflow run from a contributor. This is not a test failure. Ask a repository maintainer to review and approve the run; do not disable checks or repeatedly push empty commits.
+- **Setup failure:** If `Set up Python` or `Install dependencies` fails, the tests have not run yet. Check the first setup or installation error, the Python version shown in the job, and whether the dependency could be resolved. Reproduce locally with the same Python version and `python -m pip install -r requirements.txt`, then share only the relevant error excerpt.
+- **Lint failure:** If `Lint with flake8` fails, open that step and check the reported file, line and rule. Re-run the workflow's strict syntax/name check locally with `python -m flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics`.
+- **Test failure:** If `Test with pytest` fails, look for the first failing test name and its assertion or traceback. Re-run locally with `python -m pytest -q`; fix the cause rather than skipping or weakening the test.
+
+A useful, redacted summary is short and names the job and step, for example:
+
+```text
+Job: build (3.11)
+Step: Test with pytest
+Result: FAILED
+Test: tests/test_report_layout.py::test_mobile_heading
+Summary: AssertionError — expected the heading to wrap at the mobile width.
+```
+
+Share the relevant excerpt around the first error, not the entire log. Remove usernames, private paths, tokens, URLs, target details and other identifying information before posting it.
