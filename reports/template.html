@@ -477,7 +477,7 @@
         Security Scan Report
       </div>
       <h1 class="header-title">🔍 Web Vulnerability Report</h1>
-      <div class="header-target">Target: <span>{{ target }}</span></div>
+      <div class="header-target">Target: <span dir="ltr">{{ target }}</span></div>
       <div class="header-meta">
         <div class="meta-item">
           <span class="meta-label">Scan Time</span>
@@ -542,21 +542,21 @@
       {% for f in high %}
       <div class="finding-card risk-High">
         <div class="finding-top">
-          <span class="finding-type">{{ f.type }}</span>
+          <span class="finding-type"><bdi dir="auto">{{ f.type }}</bdi></span>
           <span class="risk-badge High">● High</span>
         </div>
         {% if f.url or (f.host and f.port) %}
         <div class="finding-url">
-          {% if f.url %}<a href="{{ f.url }}" target="_blank">{{ f.url }}</a>{% endif %}
+          {% if f.url %}<a href="{{ f.url }}" target="_blank" dir="ltr">{{ f.url }}</a>{% endif %}
           {% if f.host and f.port %}{% if f.url %} — {% endif %}{{ f.host }}:{{ f.port }}{% if f.service %} ({{ f.service }}){% endif %}{% endif %}
         </div>
         {% endif %}
-        <div class="finding-reason">{{ f.reason }}</div>
+        <div class="finding-reason"><bdi dir="auto">{{ f.reason }}</bdi></div>
         {% if f.payload %}
-        <div class="finding-payload">Payload: {{ f.payload }}</div>
+        <div class="finding-payload">Payload: <bdi dir="auto">{{ f.payload }}</bdi></div>
         {% endif %}
         {% if f.recommendation %}
-        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> {{ f.recommendation }}</div>
+        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> <bdi dir="auto">{{ f.recommendation }}</bdi></div>
         {% endif %}
       </div>
       {% endfor %}
@@ -574,19 +574,19 @@
       {% for f in medium %}
       <div class="finding-card risk-Medium">
         <div class="finding-top">
-          <span class="finding-type">{{ f.type }}</span>
+          <span class="finding-type"><bdi dir="auto">{{ f.type }}</bdi></span>
           <span class="risk-badge Medium">● Medium</span>
         </div>
         {% if f.url or (f.host and f.port) or f.header %}
         <div class="finding-url">
-          {% if f.url %}<a href="{{ f.url }}" target="_blank">{{ f.url }}</a>{% endif %}
+          {% if f.url %}<a href="{{ f.url }}" target="_blank" dir="ltr">{{ f.url }}</a>{% endif %}
           {% if f.host and f.port %}{% if f.url %} — {% endif %}{{ f.host }}:{{ f.port }}{% if f.service %} ({{ f.service }}){% endif %}{% endif %}
           {% if f.header %}{% if f.url or (f.host and f.port) %} — {% endif %}Header: <strong>{{ f.header }}</strong>{% endif %}
         </div>
         {% endif %}
-        <div class="finding-reason">{{ f.reason }}</div>
+        <div class="finding-reason"><bdi dir="auto">{{ f.reason }}</bdi></div>
         {% if f.recommendation %}
-        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> {{ f.recommendation }}</div>
+        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> <bdi dir="auto">{{ f.recommendation }}</bdi></div>
         {% endif %}
       </div>
       {% endfor %}
@@ -604,18 +604,18 @@
       {% for f in low %}
       <div class="finding-card risk-Low">
         <div class="finding-top">
-          <span class="finding-type">{{ f.type }}</span>
+          <span class="finding-type"><bdi dir="auto">{{ f.type }}</bdi></span>
           <span class="risk-badge Low">● Low</span>
         </div>
         {% if f.url or f.header %}
         <div class="finding-url">
-          {% if f.url %}<a href="{{ f.url }}" target="_blank">{{ f.url }}</a>{% endif %}
+          {% if f.url %}<a href="{{ f.url }}" target="_blank" dir="ltr">{{ f.url }}</a>{% endif %}
           {% if f.header %}{% if f.url %} — {% endif %}Header: <strong>{{ f.header }}</strong>{% if f.current_value %} = <code>{{ f.current_value }}</code>{% endif %}{% endif %}
         </div>
         {% endif %}
-        <div class="finding-reason">{{ f.reason }}</div>
+        <div class="finding-reason"><bdi dir="auto">{{ f.reason }}</bdi></div>
         {% if f.recommendation %}
-        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> {{ f.recommendation }}</div>
+        <div class="finding-rec"><span class="finding-rec-label"><span aria-hidden="true">✦</span> Recommendation:</span> <bdi dir="auto">{{ f.recommendation }}</bdi></div>
         {% endif %}
       </div>
       {% endfor %}
