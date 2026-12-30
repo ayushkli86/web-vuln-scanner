@@ -1,0 +1,43 @@
+{
+  "target": "https://mixed.demo.invalid",
+  "scan_time": "2026-01-15 10:35:00",
+  "duration_seconds": 3.42,
+  "crawled_urls": [
+    "https://mixed.demo.invalid/",
+    "https://mixed.demo.invalid/search?q=fictional-example",
+    "https://mixed.demo.invalid/docs/reference/this-is-a-deliberately-long-fake-path-for-testing-report-wrapping-and-horizontal-overflow?section=accessibility&example=only"
+  ],
+  "forms_found": [],
+  "findings": [
+    {
+      "type": "SQL Injection (synthetic example)",
+      "risk": "High",
+      "url": "https://mixed.demo.invalid/search?q=fictional-example",
+      "reason": "Fictional test data: a sample parameter is shown as requiring review.",
+      "payload": "' OR 'demo'='demo",
+      "recommendation": "Use parameterized queries and validate input on the server."
+    },
+    {
+      "type": "Missing security header",
+      "risk": "Medium",
+      "url": "https://mixed.demo.invalid/",
+      "header": "Content-Security-Policy",
+      "reason": "The fictional response does not include this example header."
+    },
+    {
+      "type": "Cookies & Session Settings",
+      "risk": "Low",
+      "url": "https://mixed.demo.invalid/docs/reference/this-is-a-deliberately-long-fake-path-for-testing-report-wrapping-and-horizontal-overflow?section=accessibility&example=only",
+      "header": "Server",
+      "current_value": "Example Server",
+      "reason": "Informational placeholder finding for the report layout.",
+      "recommendation": "Avoid exposing unnecessary implementation details."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "high": 1,
+    "medium": 1,
+    "low": 1
+  }
+}
