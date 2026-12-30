@@ -47,7 +47,7 @@ python scanner.py --url https://example.com --depth 3 --ports 80 443 22 3306 --o
 | `--ports` | Ports to scan (space-separated integers) | 18 common ports |
 | `--output` | Output filename without extension | `report` |
 
-Reports are saved as `<output>.json` and `<output>.html`.
+Reports are saved as `<output>.json` and `<output>.html`. For an explanation of the summary counts, see [Reading a report](docs/reading-a-report.md).
 
 <p align="center">
   <a href="docs/screenshots/report-after-mobile-320.png"><img src="docs/screenshots/report-after-mobile-320.png" alt="Full-height mobile preview of a fictional saved security report; open the link for the full-size image." width="96"></a>
