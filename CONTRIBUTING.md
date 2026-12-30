@@ -1,5 +1,7 @@
 # Contributing to Web Vulnerability Scanner
 
+Translations: [繁體中文 (zh-TW)](docs/i18n/CONTRIBUTING.zh-TW.md)
+
 You can help by improving the report dashboard, writing documentation, translating guides or testing how reports display. You can do all of this offline with fictional data.
 
 New to GitHub? [Walk through your first documentation pull request](docs/first-contribution.md) in the web editor.
