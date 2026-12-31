@@ -3,29 +3,21 @@
 from pathlib import Path
 from typing import Optional
 
-from jinja2 import Template
+from reports.report_generator import generate_html_report
 
 
-ROOT = Path(__file__).resolve().parents[1]
+def render_report(tmp_path: Path, *, crawled_urls: list[str], findings: Optional[list[dict]] = None) -> str:
+    result = {
+        "target": "demo.invalid",
+        "crawled_urls": crawled_urls,
+        "findings": findings or [],
+    }
+    path = generate_html_report(result, str(tmp_path / "report"))
+    return Path(path).read_text(encoding="utf-8")
 
 
-def render_report(*, total: int, crawled_urls: list[str], high: Optional[list[dict]] = None) -> str:
-    template = Template((ROOT / "reports" / "template.html").read_text(encoding="utf-8"))
-    return template.render(
-        target="demo.invalid",
-        scan_time="2026-12-29",
-        duration=0.0,
-        forms_found=[],
-        total=total,
-        high=high or [],
-        medium=[],
-        low=[],
-        crawled_urls=crawled_urls,
-    )
-
-
-def test_zero_findings_without_endpoints_does_not_claim_scan_success():
-    html = render_report(total=0, crawled_urls=[])
+def test_zero_findings_without_endpoints_does_not_claim_scan_success(tmp_path):
+    html = render_report(tmp_path, crawled_urls=[])
 
     assert "No findings were recorded in this report." in html
     assert "No endpoints were crawled." in html
@@ -33,9 +25,9 @@ def test_zero_findings_without_endpoints_does_not_claim_scan_success():
     assert "passed all checks" not in html
 
 
-def test_zero_findings_with_endpoints_reports_recorded_endpoint_count():
+def test_zero_findings_with_endpoints_reports_recorded_endpoint_count(tmp_path):
     html = render_report(
-        total=0,
+        tmp_path,
         crawled_urls=["https://demo.invalid/", "https://demo.invalid/about"],
     )
 
@@ -45,11 +37,11 @@ def test_zero_findings_with_endpoints_reports_recorded_endpoint_count():
     assert "passed all checks" not in html
 
 
-def test_one_finding_does_not_show_zero_findings_message():
+def test_one_finding_does_not_show_zero_findings_message(tmp_path):
     html = render_report(
-        total=1,
+        tmp_path,
         crawled_urls=["https://demo.invalid/"],
-        high=[{"type": "Example finding", "reason": "Synthetic test data"}],
+        findings=[{"risk": "High", "type": "Example finding", "reason": "Synthetic test data"}],
     )
 
     assert "Example finding" in html

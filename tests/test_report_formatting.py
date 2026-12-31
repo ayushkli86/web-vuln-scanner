@@ -32,7 +32,7 @@ def render_report(tmp_path: Path, findings, crawled_urls=None, forms_found=None)
 
 def summary_card_count(html: str, card: str) -> int:
     match = re.search(
-        rf'<div class="stat-card {card}">.*?<div class="stat-number">(\d+)</div>',
+        rf'<(?:a|div) class="stat-card {card}"[^>]*>\s*<div class="stat-number">(\d+)</div>',
         html,
         flags=re.DOTALL,
     )
@@ -83,7 +83,8 @@ def test_report_counts_and_severity_groups_match_findings(tmp_path):
     assert "High Risk Vulnerabilities" in html
     assert "Medium Risk Vulnerabilities" in html
     assert "Low Risk / Informational" in html
-    assert 1 + 1 + 1 == 3
+    severity_total = sum(summary_card_count(html, risk) for risk in ("high", "medium", "low"))
+    assert severity_total == summary_card_count(html, "total")
 
 
 def test_empty_report_shows_zero_counts_without_finding_groups(tmp_path):
