@@ -231,6 +231,15 @@
       margin-bottom: 2.5rem;
     }
 
+    .back-to-summary {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
     .section-header {
       display: flex;
       align-items: center;
@@ -507,7 +516,7 @@
   <main class="main">
 
     <!-- SUMMARY STATS -->
-    <div class="stats-grid">
+    <div class="stats-grid" id="summary">
       <a class="stat-card total" href="#findings" aria-label="View all findings">
         <div class="stat-number">{{ total }}</div>
         <div class="stat-label">Total Issues</div>
@@ -560,6 +569,7 @@
         {% endif %}
       </div>
       {% endfor %}
+      <a class="back-to-summary" href="#summary">Back to summary</a>
     </div>
     {% endif %}
 
@@ -590,6 +600,7 @@
         {% endif %}
       </div>
       {% endfor %}
+      <a class="back-to-summary" href="#summary">Back to summary</a>
     </div>
     {% endif %}
 
@@ -619,6 +630,7 @@
         {% endif %}
       </div>
       {% endfor %}
+      <a class="back-to-summary" href="#summary">Back to summary</a>
     </div>
     {% endif %}
 
@@ -649,6 +661,7 @@
         <div class="url-item" title="{{ url }}">{{ url }}</div>
         {% endfor %}
       </div>
+      <a class="back-to-summary" href="#summary">Back to summary</a>
       {% else %}
       <div class="empty-state"><div class="icon">🔍</div>No endpoints were crawled.</div>
       {% endif %}
